@@ -15,6 +15,9 @@ using namespace UniDx;
 namespace
 {
     const StringId CoinName = StringId::intern("Coin");
+    const StringId FloorName = StringId::intern("Floor");
+    const float JumpSpeed = 5;
+    bool Jump = true;
 }
 
 
@@ -58,6 +61,7 @@ void Player::Update()
     {
         cont.z = 0.0f;
     }
+    
     cont = cont.normalized();
 
     // カメラ方向を考慮して速度ベクトルを計算
@@ -65,6 +69,15 @@ void Player::Update()
     float camAngle = std::atan2(camF.x, camF.z) * UniDx::Rad2Deg;
     Vector3 velocity = cont * moveSpeed * Quaternion::AngleAxis(camAngle, Vector3::up);
     float vAngle = std::atan2(velocity.x, velocity.z) * UniDx::Rad2Deg;
+
+    if (Jump && Input::GetKeyDown(Keyboard::Space))
+    {
+        velocity.y = JumpSpeed;
+        Jump = false;
+    }
+    else {
+        velocity.y = rb->linearVelocity.y;
+    }
 
     rb->linearVelocity = velocity;
     if (cont != Vector3::zero)
@@ -76,6 +89,7 @@ void Player::Update()
 
 void Player::OnTriggerEnter(Collider* other)
 {
+
 }
 
 
@@ -97,6 +111,11 @@ void Player::OnCollisionEnter(const Collision& collision)
         MainGame::getInstance()->AddScore(1);
         Destroy(collision.collider->gameObject);
     }
+
+    if (collision.collider->name == FloorName) {
+        Jump = true;
+    }
+
 }
 
 
