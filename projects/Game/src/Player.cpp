@@ -16,7 +16,7 @@ namespace
 {
     const StringId CoinName = StringId::intern("Coin");
     const StringId FloorName = StringId::intern("Floor");
-    const float JumpSpeed = 5;
+    const float JumpSpeed = 4;
     bool Jump = true;
 }
 

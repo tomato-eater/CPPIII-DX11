@@ -52,17 +52,44 @@ void MainGame::createMap()
     // マップ作成
     auto map = make_unique<GameObject>();
 
-    // 床
+    // 床----------------------------------------------------------------------------------------------
 
     auto rb = make_unique<Rigidbody>();
     rb->gravityScale = 0;
     rb->mass = numeric_limits<float>::infinity();
-    auto floor = make_unique<GameObject>(u8"Floor",
+    auto floor = make_unique<GameObject>(u8"Floor",CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb), make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(0, -0.5f, 0); //外周
+    Transform::SetParent(move(floor), map->transform);  // 親をマップにする
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(5, -0.5f, 0); //外周
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor", CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb), make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(-5, -0.5f, 0); //外周
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",
         CubeRenderer::create<VertexPNT>(floorMat),
         move(rb),
         make_unique<AABBCollider>());
     floor->transform->localScale = Vector3(5, 1, 5);
-    floor->transform->localPosition = Vector3(0, -0.5f, 0);
+    floor->transform->localPosition = Vector3(-5, -0.5f, 5);    
 
     // 親をマップにする
     Transform::SetParent(move(floor), map->transform);
@@ -75,7 +102,237 @@ void MainGame::createMap()
         move(rb),
         make_unique<AABBCollider>());
     floor->transform->localScale = Vector3(5, 1, 5);
-    floor->transform->localPosition = Vector3(5, -0.5f, 0);
+    floor->transform->localPosition = Vector3(-10, -0.5f, 5);   //外周
+
+    // 親をマップにする
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(0, -1.0f, 5);
+    // 親をマップにする
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(-15, -0.5f, 10);  //外周
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(15, -0.5f, 10);   //外周
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(-15, -0.5f, 15);  //外周
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(15, -0.5f, 15);   //外周
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(-15, -0.5f, 20);  //外周
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(15, -0.5f, 20);   //外周
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(-10, -1, 20);
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(10, 0, 20);
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(-10, -0.5f, 25);  //外周
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(10, -0.5f, 25);   //外周
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(-5, -1, 25);
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(5, -0.5f, 25);
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(-5, -0.5f, 30);   //外周
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(5, -0.5f, 30);    //外周
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(0, -0.5f, 30);
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(0, -1, 25);
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(0, -0.5f, 20);
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(-5, -0.5f, 20);
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(5, -0.5f, 20);
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(-5, -0.5f, 15);
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(5, -0.5f, 15);
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(-10, -0.5f, 15);
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(10, -0.5f, 15);
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",
+        CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),
+        make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(5, -1.5f, 5);
 
     // 親をマップにする
     Transform::SetParent(move(floor), map->transform);
@@ -88,12 +345,90 @@ void MainGame::createMap()
         move(rb),
         make_unique<AABBCollider>());
     floor->transform->localScale = Vector3(5, 1, 5);
-    floor->transform->localPosition = Vector3(-5, -0.5f, 0);
+    floor->transform->localPosition = Vector3(10, -0.5f, 5);
 
     // 親をマップにする
     Transform::SetParent(move(floor), map->transform);
 
-    // 壁
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",
+        CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),
+        make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(10, -0.5f, 10);
+
+    // 親をマップにする
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",
+        CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),
+        make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(-10, -0.5f, 10);
+
+    // 親をマップにする
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",
+        CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),
+        make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(-5, -1, 10);
+
+    // 親をマップにする
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",
+        CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),
+        make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(0, 0, 10);
+
+    // 親をマップにする
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",
+        CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),
+        make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(0, -0.5f, 15);
+
+    // 親をマップにする
+    Transform::SetParent(move(floor), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    floor = make_unique<GameObject>(u8"Floor",
+        CubeRenderer::create<VertexPNT>(floorMat),
+        move(rb),
+        make_unique<AABBCollider>());
+    floor->transform->localScale = Vector3(5, 1, 5);
+    floor->transform->localPosition = Vector3(5, -1, 10);
+
+    // 親をマップにする
+    Transform::SetParent(move(floor), map->transform);
+
+    // 壁----------------------------------------------------------------------------------------------------------
     rb = make_unique<Rigidbody>();
     rb->gravityScale = 0;
     rb->mass = numeric_limits<float>::infinity();
@@ -101,8 +436,8 @@ void MainGame::createMap()
         CubeRenderer::create<VertexPNT>(wallMat),
         move(rb),
         make_unique<AABBCollider>());
-    wall->transform->localScale = Vector3(5, 2, 1);
-    wall->transform->localPosition = Vector3(0, 1.0f, -3);
+    wall->transform->localScale = Vector3(5, 3, 1);
+    wall->transform->localPosition = Vector3(0, 1.5f, -3);
 
     // 親をマップにする
     Transform::SetParent(move(wall), map->transform);
@@ -110,62 +445,267 @@ void MainGame::createMap()
     rb = make_unique<Rigidbody>();
     rb->gravityScale = 0;
     rb->mass = numeric_limits<float>::infinity();
-    wall = make_unique<GameObject>(u8"壁",
-        CubeRenderer::create<VertexPNT>(wallMat),
-        move(rb),
-        make_unique<AABBCollider>());
-    wall->transform->localScale = Vector3(5, 2, 1);
-    wall->transform->localPosition = Vector3(5, 1.0f, -3);
-
-    // 親をマップにする
+    wall = make_unique<GameObject>(u8"壁",CubeRenderer::create<VertexPNT>(wallMat),
+        move(rb),make_unique<AABBCollider>());
+    wall->transform->localScale = Vector3(5, 3, 1);
+    wall->transform->localPosition = Vector3(5, 1.5f, -3);
     Transform::SetParent(move(wall), map->transform);
 
     rb = make_unique<Rigidbody>();
     rb->gravityScale = 0;
     rb->mass = numeric_limits<float>::infinity();
-    wall = make_unique<GameObject>(u8"壁",
-        CubeRenderer::create<VertexPNT>(wallMat),
-        move(rb),
-        make_unique<AABBCollider>());
-    wall->transform->localScale = Vector3(5, 2, 1);
-    wall->transform->localPosition = Vector3(-5, 1.0f, -3);
-
-    // 親をマップにする
+    wall = make_unique<GameObject>(u8"壁",CubeRenderer::create<VertexPNT>(wallMat),
+        move(rb),make_unique<AABBCollider>());
+    wall->transform->localScale = Vector3(1, 3, 5);
+    wall->transform->localPosition = Vector3(-18, 1.5f, 10);
     Transform::SetParent(move(wall), map->transform);
 
     rb = make_unique<Rigidbody>();
     rb->gravityScale = 0;
     rb->mass = numeric_limits<float>::infinity();
-    wall = make_unique<GameObject>(u8"壁",
-        CubeRenderer::create<VertexPNT>(wallMat),
-        move(rb),
-        make_unique<AABBCollider>());
-    wall->transform->localScale = Vector3(1, 2, 5);
-    wall->transform->localPosition = Vector3(-8, 1.0f, 0);
-
-    // 親をマップにする
+    wall = make_unique<GameObject>(u8"壁",CubeRenderer::create<VertexPNT>(wallMat),
+        move(rb),make_unique<AABBCollider>());
+    wall->transform->localScale = Vector3(5, 3, 1);
+    wall->transform->localPosition = Vector3(-5, 1.5f, -3);
     Transform::SetParent(move(wall), map->transform);
 
     rb = make_unique<Rigidbody>();
     rb->gravityScale = 0;
     rb->mass = numeric_limits<float>::infinity();
-    wall = make_unique<GameObject>(u8"壁",
-        CubeRenderer::create<VertexPNT>(wallMat),
-        move(rb),
-        make_unique<AABBCollider>());
-    wall->transform->localScale = Vector3(1, 2, 5);
-    wall->transform->localPosition = Vector3(8, 1.0f, 0);
-
-    // 親をマップにする
+    wall = make_unique<GameObject>(u8"壁",CubeRenderer::create<VertexPNT>(wallMat),
+        move(rb),make_unique<AABBCollider>());
+    wall->transform->localScale = Vector3(1, 3, 5);
+    wall->transform->localPosition = Vector3(-8, 1.5f, 0);
     Transform::SetParent(move(wall), map->transform);
 
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    wall = make_unique<GameObject>(u8"壁", CubeRenderer::create<VertexPNT>(wallMat),
+        move(rb),make_unique<AABBCollider>());
+    wall->transform->localScale = Vector3(1, 3, 5);
+    wall->transform->localPosition = Vector3(8, 1.5f, 0);
+    Transform::SetParent(move(wall), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    wall = make_unique<GameObject>(u8"壁",CubeRenderer::create<VertexPNT>(wallMat),
+        move(rb),make_unique<AABBCollider>());
+    wall->transform->localScale = Vector3(4, 3, 1);
+    wall->transform->localPosition = Vector3(-10.5f, 1.5f, 2);
+    Transform::SetParent(move(wall), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    wall = make_unique<GameObject>(u8"壁",CubeRenderer::create<VertexPNT>(wallMat),
+        move(rb), make_unique<AABBCollider>());
+    wall->transform->localScale = Vector3(4, 3, 1);
+    wall->transform->localPosition = Vector3(10.5f, 1.5f, 2);
+    Transform::SetParent(move(wall), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    wall = make_unique<GameObject>(u8"壁",CubeRenderer::create<VertexPNT>(wallMat),
+        move(rb),make_unique<AABBCollider>());
+    wall->transform->localScale = Vector3(1, 3, 4);
+    wall->transform->localPosition = Vector3(-13, 1.5f, 4.5f);
+    Transform::SetParent(move(wall), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    wall = make_unique<GameObject>(u8"壁",CubeRenderer::create<VertexPNT>(wallMat),
+        move(rb),make_unique<AABBCollider>());
+    wall->transform->localScale = Vector3(1, 3, 4);
+    wall->transform->localPosition = Vector3(13, 1.5f, 4.5f);
+    Transform::SetParent(move(wall), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    wall = make_unique<GameObject>(u8"壁",CubeRenderer::create<VertexPNT>(wallMat),
+        move(rb), make_unique<AABBCollider>());
+    wall->transform->localScale = Vector3(5, 3, 1);
+    wall->transform->localPosition = Vector3(-15, 1.5f, 7);
+    Transform::SetParent(move(wall), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    wall = make_unique<GameObject>(u8"壁",CubeRenderer::create<VertexPNT>(wallMat),
+        move(rb), make_unique<AABBCollider>());
+    wall->transform->localScale = Vector3(5, 3, 1);
+    wall->transform->localPosition = Vector3(15, 1.5f, 7);
+    Transform::SetParent(move(wall), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    wall = make_unique<GameObject>(u8"壁", CubeRenderer::create<VertexPNT>(wallMat),
+        move(rb), make_unique<AABBCollider>());
+    wall->transform->localScale = Vector3(1, 3, 5);
+    wall->transform->localPosition = Vector3(18, 1.5f, 10);
+    Transform::SetParent(move(wall), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    wall = make_unique<GameObject>(u8"壁", CubeRenderer::create<VertexPNT>(wallMat),
+        move(rb), make_unique<AABBCollider>());
+    wall->transform->localScale = Vector3(1, 3, 5);
+    wall->transform->localPosition = Vector3(-18, 1.5f, 15);
+    Transform::SetParent(move(wall), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    wall = make_unique<GameObject>(u8"壁", CubeRenderer::create<VertexPNT>(wallMat),
+        move(rb), make_unique<AABBCollider>());
+    wall->transform->localScale = Vector3(1, 3, 5);
+    wall->transform->localPosition = Vector3(18, 1.5f, 15);
+    Transform::SetParent(move(wall), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    wall = make_unique<GameObject>(u8"壁", CubeRenderer::create<VertexPNT>(wallMat),
+        move(rb), make_unique<AABBCollider>());
+    wall->transform->localScale = Vector3(1, 3, 5);
+    wall->transform->localPosition = Vector3(-18, 1.5f, 20);
+    Transform::SetParent(move(wall), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    wall = make_unique<GameObject>(u8"壁", CubeRenderer::create<VertexPNT>(wallMat),
+        move(rb), make_unique<AABBCollider>());
+    wall->transform->localScale = Vector3(1, 3, 5);
+    wall->transform->localPosition = Vector3(18, 1.5f, 20);
+    Transform::SetParent(move(wall), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    wall = make_unique<GameObject>(u8"壁", CubeRenderer::create<VertexPNT>(wallMat),
+        move(rb), make_unique<AABBCollider>());
+    wall->transform->localScale = Vector3(5, 3, 1);
+    wall->transform->localPosition = Vector3(-15, 1.5f, 23);
+    Transform::SetParent(move(wall), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    wall = make_unique<GameObject>(u8"壁", CubeRenderer::create<VertexPNT>(wallMat),
+        move(rb), make_unique<AABBCollider>());
+    wall->transform->localScale = Vector3(5, 3, 1);
+    wall->transform->localPosition = Vector3(15, 1.5f, 23);
+    Transform::SetParent(move(wall), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    wall = make_unique<GameObject>(u8"壁", CubeRenderer::create<VertexPNT>(wallMat),
+        move(rb), make_unique<AABBCollider>());
+    wall->transform->localScale = Vector3(1, 3, 4);
+    wall->transform->localPosition = Vector3(-13, 1.5f, 25.5f);
+    Transform::SetParent(move(wall), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    wall = make_unique<GameObject>(u8"壁", CubeRenderer::create<VertexPNT>(wallMat),
+        move(rb), make_unique<AABBCollider>());
+    wall->transform->localScale = Vector3(1, 3, 4);
+    wall->transform->localPosition = Vector3(13, 1.5f, 25.5f);
+    Transform::SetParent(move(wall), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    wall = make_unique<GameObject>(u8"壁", CubeRenderer::create<VertexPNT>(wallMat),
+        move(rb), make_unique<AABBCollider>());
+    wall->transform->localScale = Vector3(5, 3, 1);
+    wall->transform->localPosition = Vector3(-10, 1.5f, 28);
+    Transform::SetParent(move(wall), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    wall = make_unique<GameObject>(u8"壁", CubeRenderer::create<VertexPNT>(wallMat),
+        move(rb), make_unique<AABBCollider>());
+    wall->transform->localScale = Vector3(5, 3, 1);
+    wall->transform->localPosition = Vector3(10, 1.5f, 28);
+    Transform::SetParent(move(wall), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    wall = make_unique<GameObject>(u8"壁", CubeRenderer::create<VertexPNT>(wallMat),
+        move(rb), make_unique<AABBCollider>());
+    wall->transform->localScale = Vector3(1, 3, 4);
+    wall->transform->localPosition = Vector3(-8, 1.5f, 30.5f);
+    Transform::SetParent(move(wall), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    wall = make_unique<GameObject>(u8"壁", CubeRenderer::create<VertexPNT>(wallMat),
+        move(rb), make_unique<AABBCollider>());
+    wall->transform->localScale = Vector3(1, 3, 4);
+    wall->transform->localPosition = Vector3(8, 1.5f, 30.5f);
+    Transform::SetParent(move(wall), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    wall = make_unique<GameObject>(u8"壁", CubeRenderer::create<VertexPNT>(wallMat),
+        move(rb), make_unique<AABBCollider>());
+    wall->transform->localScale = Vector3(5, 3, 1);
+    wall->transform->localPosition = Vector3(-5, 1.5f, 33);
+    Transform::SetParent(move(wall), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    wall = make_unique<GameObject>(u8"壁", CubeRenderer::create<VertexPNT>(wallMat),
+        move(rb), make_unique<AABBCollider>());
+    wall->transform->localScale = Vector3(5, 3, 1);
+    wall->transform->localPosition = Vector3(5, 1.5f, 33);
+    Transform::SetParent(move(wall), map->transform);
+
+    rb = make_unique<Rigidbody>();
+    rb->gravityScale = 0;
+    rb->mass = numeric_limits<float>::infinity();
+    wall = make_unique<GameObject>(u8"壁", CubeRenderer::create<VertexPNT>(wallMat),
+        move(rb), make_unique<AABBCollider>());
+    wall->transform->localScale = Vector3(5, 3, 1);
+    wall->transform->localPosition = Vector3(0, 1.5f, 33);
+    Transform::SetParent(move(wall), map->transform);
+
+    //コイン----------------------------------------------------------------------------------------------------------------------
     auto coin = make_unique<GameObject>(u8"Coin",
-        SphereRenderer::create<VertexPT>(u8"resource/Albedo.hlsl", u8"resource/wall.png"),
+        make_unique<GltfModel>(),
         make_unique<Rigidbody>(),
-        make_unique<SphereCollider>(Vector3(0, -0.1f, 0), 0.4f)
-    );
-    coin->transform->localPosition = Vector3(2, 1, 0);
+        make_unique<SphereCollider>(Vector3(0, -0.1f, 0), 0.4f));
+    auto model = coin->GetComponent<GltfModel>(true);
+    model->Load<VertexPN>(u8"resource/coin.glb", coinMat);
+    coin->transform->localPosition = Vector3(5.0f, 1, 0);
+    coin->transform->localScale = Vector3(2, 2, 2);
     Transform::SetParent(move(coin), map->transform);
+
+    coin = make_unique<GameObject>(u8"Coin",
+        make_unique<GltfModel>(),
+        make_unique<Rigidbody>(),
+        make_unique<SphereCollider>(Vector3(0, -0.1f, 0), 0.4f));
+    model = coin->GetComponent<GltfModel>(true);
+    model->Load<VertexPN>(u8"resource/coin.glb", coinMat);
+    coin->transform->localScale = Vector3(2, 2, 2);
+    coin->transform->localPosition = Vector3(0, 1, 10);
+    Transform::SetParent(move(coin), map->transform);
+
 
     mapObj = move(map);
 }

@@ -358,7 +358,9 @@
     </CopyFileToFolders>
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\..\..\..\Downloads\Chocobo001_11k.glb" />
+    <CopyFileToFolders Include="..\resource\Chocobo001_11k.glb">
+      <FileType>Document</FileType>
+    </CopyFileToFolders>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
