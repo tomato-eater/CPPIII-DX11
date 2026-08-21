@@ -24,5 +24,7 @@ protected:
     unique_ptr<UniDx::GameObject> mapObj;
     UniDx::TextMesh* scoreTextMesh;
 
+    UniDx::TextMesh* resultTextMesh;
+
     void createMap();
 };
